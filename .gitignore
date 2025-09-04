@@ -1,0 +1,4 @@
+.env
+.next
+contracts/lib/
+node_modules/
