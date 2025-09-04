@@ -2,3 +2,4 @@
 .next
 contracts/lib/
 node_modules/
+contracts/script/DEPLOYLOGS.txt
