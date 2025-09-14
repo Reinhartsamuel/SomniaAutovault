@@ -83,7 +83,7 @@ export function CreateVaultForm() {
       console.log('Deposit token:', process.env.NEXT_PUBLIC_DEFAULT_DEPOSIT_TOKEN_ADDRESS);
       console.log('Strategist fee:', Number(strategistFee) * 100, 'basis points');
 
-      const result = await createVault({
+      const result = createVault({
         address: process.env.NEXT_PUBLIC_VAULT_FACTORY_ADDRESS as `0x${string}`,
         abi: VaultFactoryAbi,
         functionName: 'createVault',
@@ -175,7 +175,7 @@ export function CreateVaultForm() {
   const isSuccess = txReceipt && !isProcessing && !hasError
 
   // Block explorer URL
-  const blockExplorerUrl = process.env.NEXT_PUBLIC_SOMNIA_EXPLORER_URL || 'https://explorer.somnia.chain'
+  const blockExplorerUrl = process.env.NEXT_PUBLIC_ARBSEPOLIA_EXPLORER_URL || 'https://explorer.somnia.chain'
   const txUrl = txHash ? `${blockExplorerUrl}/tx/${txHash}` : null
   const vaultUrl = createdVaultAddress ? `${blockExplorerUrl}/address/${createdVaultAddress}` : null
 

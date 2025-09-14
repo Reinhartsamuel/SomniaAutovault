@@ -1,8 +1,10 @@
 'use client'
 import { motion } from 'framer-motion'
 import { ConnectButton } from '@rainbow-me/rainbowkit'
+import { useRouter } from 'next/navigation'
 
 export function HeroSection() {
+  const router = useRouter();
   return (
     <section className="relative py-20 overflow-hidden">
       <div className="container mx-auto px-4">
@@ -44,6 +46,7 @@ export function HeroSection() {
             />
 
             <motion.button
+              onClick={() => router.push('/vaults')}
               whileHover={{ scale: 1.05 }}
               whileTap={{ scale: 0.95 }}
               className="px-8 py-3 bg-gradient-to-r from-purple-500 to-pink-500 rounded-lg font-semibold text-white hover:shadow-lg hover:shadow-purple-500/25 transition-all duration-300"

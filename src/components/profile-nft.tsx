@@ -138,7 +138,7 @@ export function ProfileNFT() {
       {/* View on Explorer */}
       <div className="mt-4">
         <a
-          href={`${process.env.NEXT_PUBLIC_SOMNIA_EXPLORER_URL}/token/${process.env.NEXT_PUBLIC_STRATEGIST_NFT_ADDRESS}?a=${tokenId.toString()}`}
+          href={`${process.env.NEXT_PUBLIC_ARBSEPOLIA_EXPLORER_URL}/token/${process.env.NEXT_PUBLIC_STRATEGIST_NFT_ADDRESS}?a=${tokenId.toString()}`}
           target="_blank"
           rel="noopener noreferrer"
           className="block w-full py-2 text-center bg-white/5 border border-white/10 rounded-lg text-sm text-gray-400 hover:text-white hover:border-cyan-400/30 transition-all duration-300"

@@ -29,11 +29,12 @@ export function useVaults() {
     query: {
       refetchInterval: 30000,
     },
-  })
+  });
+  console.log(allVaults, 'allVaults')
 
   const vaultContracts = useMemo(() => {
     if (!allVaults) return []
-    
+
     return allVaults.map((vaultAddress) => [
       {
         address: vaultAddress,
@@ -60,7 +61,7 @@ export function useVaults() {
     if (!allVaults || !vaultsData) return []
 
     const vaults: VaultData[] = []
-    
+
     for (let i = 0; i < allVaults.length; i++) {
       const vaultAddress = allVaults[i]
       const statsIndex = i * 2
@@ -86,7 +87,7 @@ export function useVaults() {
         ] = infoData
 
         // Calculate ROI (mock calculation for now)
-        const roi = totalDeposits > 0 
+        const roi = totalDeposits > 0
           ? ((Number(currentTVL) - Number(totalDeposits) + Number(totalWithdrawals)) / Number(totalDeposits)) * 100
           : 0
 
@@ -101,8 +102,8 @@ export function useVaults() {
           totalWithdrawals: Number(totalWithdrawals),
           tvl: Number(currentTVL),
           apy: Number(currentAPY) / 100, // Convert from basis points to percentage
-          pricePerShare: Number(currentShares) > 0 
-            ? (Number(currentTVL) * 1e18) / Number(currentShares) 
+          pricePerShare: Number(currentShares) > 0
+            ? (Number(currentTVL) * 1e18) / Number(currentShares)
             : 1e18,
           roi,
         })
@@ -158,7 +159,7 @@ export function useVault(vaultAddress?: string) {
       strategist
     ] = vaultInfo as any
 
-    const roi = totalDeposits > 0 
+    const roi = totalDeposits > 0
       ? ((Number(currentTVL) - Number(totalDeposits) + Number(totalWithdrawals)) / Number(totalDeposits)) * 100
       : 0
 
@@ -173,8 +174,8 @@ export function useVault(vaultAddress?: string) {
       totalWithdrawals: Number(totalWithdrawals),
       tvl: Number(currentTVL),
       apy: Number(currentAPY) / 100,
-      pricePerShare: Number(currentShares) > 0 
-        ? (Number(currentTVL) * 1e18) / Number(currentShares) 
+      pricePerShare: Number(currentShares) > 0
+        ? (Number(currentTVL) * 1e18) / Number(currentShares)
         : 1e18,
       roi,
       nextCompoundTime: Number(nextCompoundTime),

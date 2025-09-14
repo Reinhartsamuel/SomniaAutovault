@@ -3,7 +3,7 @@
 import { useState } from 'react'
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query'
 import { WagmiProvider, createConfig, http } from 'wagmi'
-import { mainnet, sepolia } from 'wagmi/chains'
+import { arbitrumSepolia, mainnet, sepolia } from 'wagmi/chains'
 import { injected, walletConnect } from 'wagmi/connectors'
 import { RainbowKitProvider, darkTheme } from '@rainbow-me/rainbowkit'
 import '@rainbow-me/rainbowkit/styles.css'
@@ -23,23 +23,23 @@ const somnia = {
   },
   rpcUrls: {
     default: {
-      http: [process.env.NEXT_PUBLIC_SOMNIA_RPC_URL || 'https://rpc.somnia.chain'],
+      http: [process.env.NEXT_PUBLIC_SOMNIA_RPC_URL!],
     },
     public: {
-      http: [process.env.NEXT_PUBLIC_SOMNIA_RPC_URL || 'https://rpc.somnia.chain'],
+      http: [process.env.NEXT_PUBLIC_SOMNIA_RPC_URL!],
     },
   },
   blockExplorers: {
     default: {
       name: 'Somnia Explorer',
-      url: process.env.NEXT_PUBLIC_SOMNIA_EXPLORER_URL || 'https://explorer.somnia.chain',
+      url: process.env.NEXT_PUBLIC_SOMNIA_EXPLORER_URL!,
     },
   },
   testnet: process.env.NEXT_PUBLIC_ENABLE_TESTNET === 'true',
 }
 
 const config = createConfig({
-  chains: [somnia, mainnet, sepolia],
+  chains: [somnia, mainnet, sepolia, arbitrumSepolia],
   connectors: [
     injected(),
     walletConnect({
@@ -47,6 +47,7 @@ const config = createConfig({
     }),
   ],
   transports: {
+    [arbitrumSepolia.id]: http(),
     [somnia.id]: http(),
     [mainnet.id]: http(),
     [sepolia.id]: http(),
